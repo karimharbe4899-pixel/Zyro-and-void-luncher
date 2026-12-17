@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Void · Zyro Launcher</title>
+  <style>
+    :root {
+      --bg: #0b0f0d;
+      --card: #121815;
+      --card-2: #161e1a;
+      --border: #1f2b24;
+      --text: #eef3f0;
+      --muted: #9aa8a0;
+      --accent: #22c55e;
+      --accent-hover: #16a34a;
+      --badge-bg: #18271f;
+      --badge-text: #86efac;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 88px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(11, 15, 13, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 13px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--accent);
+      color: #061109;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1rem;
+    }
+
+    .brand-sub {
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    .reward-pill {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 840px;
+      margin: 26px auto;
+      padding: 0 16px;
+    }
+
+    .section {
+      display: none;
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    .page-title {
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+    }
+
+    .page-sub {
+      color: var(--muted);
+      margin-bottom: 22px;
+      font-size: 0.95rem;
+    }
+
+    .hero-box, .card, .notice-box, .share-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .mini-card {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .card-top-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .card h2, .card h3, .mini-card h3 {
+      font-size: 1.1rem;
+    }
+
+    .badge {
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border: 1px solid #233c2e;
+      padding: 2px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .desc {
+      color: var(--muted);
+      font-size: 0.94rem;
+      margin-bottom: 12px;
+    }
+
+    ul.steps {
+      list-style: disc;
+      padding-right: 20px;
+      margin-bottom: 16px;
+      color: #d5ded9;
+      font-size: 0.92rem;
+    }
+
+    ul.steps li {
+      margin-bottom: 5px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #061109;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      color: #fff;
+    }
+
+    .btn-secondary {
+      background: var(--card-2);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .price {
+      font-weight: 700;
+      color: var(--badge-text);
+      font-size: 0.95rem;
+    }
+
+    .notice-box, .share-box {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .notice-box strong, .share-box strong {
+      color: var(--text);
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .toast {
+      margin-top: 10px;
+      color: var(--badge-text);
+      font-size: 0.88rem;
+      min-height: 20px;
+    }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #101613;
+      border-top: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 8px 6px;
+      z-index: 30;
+    }
+
+    .bottom-nav button {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      text-align: center;
+      font-size: 0.83rem;
+      padding: 7px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .bottom-nav button.active {
+      color: var(--badge-text);
+      background: var(--badge-bg);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand" onclick="switchTab('home')">
+      <div class="brand-mark">V</div>
+      <div>
+        <div class="brand-title">Void · Zyro Launcher</div>
+        <div class="brand-sub">متجر · نسخ</div>
+      </div>
+    </div>
+    <button class="reward-pill" id="rewardBtn" type="button">
+      <span id="pointsValue">100</span> ●
+    </button>
+  </header>
+
+  <main>
+    <!-- 1. الرئيسية -->
+    <section id="home" class="section">
+      <h1 class="page-title">مرحباً بك في Void</h1>
+      <p class="page-sub">
+        تجربة ماينكرافت أسرع عبر لانشر Zyro وسيرفر Void مع متجر داخلي، رقصات، سكنات، وإصدارات متعددة.
+      </p>
+
+      <div class="hero-box">
+        <div class="card-top">
+          <h2>سيرفر Void — متصل وجاهز</h2>
+          <span class="badge">أوفلاين &amp; دخول سريع</span>
+        </div>
+        <p class="desc">
+          شغّل لانشر Zyro على الكمبيوتر أو استخدم لانشر Java المناسب على الموبايل وادخل مباشرة بأقل إعدادات ممكنة.
+        </p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" onclick="switchTab('download')">اذهب إلى التحميل</button>
+          <button class="btn btn-secondary" type="button" onclick="switchTab('store')">تصفح المتجر</button>
+          <button class="btn btn-secondary" type="button" onclick="switchTab('versions')">عرض الإصدارات</button>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <h3>أداء وإعدادات FPS</h3>
+          <p class="desc">إعدادات جاهزة لرفع الفريمات وتقليل التقطيع في المواجهات السريعة داخل Void.</p>
+        </div>
+        <div class="mini-card">
+          <h3>متجر وسكنات ورقصات</h3>
+          <p class="desc">اجمع النقاط اليومية وافتح العناصر التجميلية والرقصات بسهولة من المتجر.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. المتجر -->
+    <section id="store" class="section">
+      <h1 class="page-title">متجر Void</h1>
+      <p class="page-sub">
+        استبدل نقاطك بسكنات، رقصات، وشارات مميزة داخل عالم Zyro وVoid.
+      </p>
+
+      <div class="grid-2">
+        <div class="mini-card">
+          <div class="card-top">
+            <h3>سكن Shadow Void</h3>
+            <span class="badge">سكن</span>
+          </div>
+          <p class="desc">تصميم داكن بلمسات خضراء متناسقة مع هوية Void.</p>
+          <div class="actions">
+            <span class="price">50 ●</span>
+            <button class="btn btn-primary" type="button" onclick="buyItem('سكن Shadow Void', 50)">شراء</button>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <div class="card-top">
+            <h3>رقصة Zyro Pulse</h3>
+            <span class="badge">رقصة</span>
+          </div>
+          <p class="desc">حركة تفاعلية داخل اللعبة متوافقة مع إصدارات Zyro المدعومة.</p>
+          <div class="actions">
+            <span class="price">75 ●</span>
+            <button class="btn btn-primary" type="button" onclick="buyItem('رقصة Zyro Pulse', 75)">شراء</button>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <div class="card-top">
+            <h3>شارة VIP Void</h3>
+            <span class="badge">شارة</span>
+          </div>
+          <p class="desc">شارة مميزة بجانب اسمك داخل ردهة سيرفر Void.</p>
+          <div class="actions">
+            <span class="price">100 ●</span>
+            <button class="btn btn-primary" type="button" onclick="buyItem('شارة VIP Void', 100)">شراء</button>
+          </div>
+        </div>
+
+        <div class="mini-card">
+          <div class="card-top">
+            <h3>حزمة FPS Boost</h3>
+            <span class="badge">إعدادات</span>
+          </div>
+          <p class="desc">ملف إعدادات مبدئي للأجهزة المتوسطة والضعيفة.</p>
+          <div class="actions">
+            <span class="price">25 ●</span>
+            <button class="btn btn-primary" type="button" onclick="buyItem('حزمة FPS Boost', 25)">شراء</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. الإصدارات -->
+    <section id="versions" class="section">
+      <h1 class="page-title">إصدارات Zyro</h1>
+      <p class="page-sub">
+        اختر النسخة المناسبة لجهازك أو أسلوب لعبك في Void.
+      </p>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <h2>Zyro Client 1.8.9</h2>
+            <span class="badge">PvP &amp; FPS</span>
+          </div>
+          <span class="badge">مستقر</span>
+        </div>
+        <p class="desc">الأكثر استخداماً للمواجهات السريعة وتحسين الفريمات مع دخول مباشر لسيرفر Void.</p>
+        <div class="actions">
+          <button class="btn btn-primary" type="button" onclick="switchTab('download')">تحميل من قسم التنزيل</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <h2>Zyro Client 1.20.x / أحدث إصدار</h2>
+            <span class="badge">حديث</span>
+          </div>
+          <span class="badge">مدعوم</span>
+        </div>
+        <p class="desc">متوافق مع التحديثات الأحدث وإضافات المودات عبر اللانشر.</p>
+        <div class="actions">
+          <button class="btn btn-secondary" type="button" onclick="switchTab('download')">تفاصيل التحميل</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. تحميل -->
+    <section id="download" class="section active">
+      <h1 class="page-title">تحميل Void</h1>
+      <p class="page-sub">
+        لانشر كمبيوتر كامل (ZIP) · لانشر ماينكرافت Java للأندرويد (APK) · للآيفون (IPA) · وتطبيق Zyro الخفيف.
+      </p>
+
+      <!-- Windows -->
+      <article class="card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <h2>لانشر Zyro — Windows</h2>
+            <span class="badge">الأساسي</span>
+          </div>
+        </div>
+        <p class="desc">
+          ماينكرافت أوفلاين · دخول تلقائي لسيرفر Void · متجر وسكنات ورقصات جوّه اللعبة · إعدادات FPS.
+        </p>
+        <ul class="steps">
+          <li>نزّل الملف وفكّ الضغط في أي فولدر.</li>
+          <li>شغّل <strong>Zyro Launcher.exe</strong>.</li>
+          <li>اكتب اسمك واضغط «العب» — الباقي بيتظبط لوحده.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="#download-windows" onclick="notifyAction('جاري تجهيز تحميل لانشر Zyro للكمبيوتر...'); return false;">تحميل للكمبيوتر</a>
+        </div>
+      </article>
+
+      <!-- Android -->
+      <article class="card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <h2>لانشر ماينكرافت Java — أندرويد (APK)</h2>
+            <span class="badge">لانشر حقيقي · PojavLauncher</span>
+          </div>
+        </div>
+        <p class="desc">
+          لانشر Minecraft Java Edition كامل على الأندرويد: يثبّت نسخ اللعبة من 1.7 لحد أحدث إصدار، ويشغّل المودات، وفيه تحكم على الشاشة وماوس وكيبورد. مبني على PojavLauncher مفتوح المصدر.
+        </p>
+        <ul class="steps">
+          <li>اضغط «تحميل APK» (حوالي 147 ميجا) واستنى التحميل يخلص.</li>
+          <li>افتح الملف ← اسمح بالتثبيت من المصدر ده لو ظهر تحذير ← تثبيت.</li>
+          <li>افتح PojavLauncher ← سجّل دخول (Microsoft أو Offline باسمك) ← ثبّت نسخة اللعبة ← العب.</li>
+          <li>للأداء الأحسن: موبايل 4 جيجا رام أو أكتر، واختار Renderer مناسب من إعدادات اللانشر.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="#download-android" onclick="notifyAction('جاري تجهيز تحميل APK للأندرويد...'); return false;">تحميل لانشر الأندرويد APK</a>
+          <a class="btn btn-secondary" href="https://github.com/PojavLauncherTeam/PojavLauncher" target="_blank" rel="noopener">نسخة GitHub الرسمية</a>
+        </div>
+      </article>
+
+      <!-- iOS -->
+      <article class="card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <h2>لانشر ماينكرافت Java — iPhone / iPad (IPA)</h2>
+            <span class="badge">لانشر حقيقي · PojavLauncher iOS</span>
+          </div>
+        </div>
+        <p class="desc">
+          نسخة PojavLauncher للآيفون بتشغّل Minecraft Java Edition على iOS. الملف IPA غير موقّع (مش من App Store) وبيتثبت بالسايدلود بحساب Apple ID.
+        </p>
+        <ul class="steps">
+          <li>نزّل IPA (حوالي 103 ميجا) على الكمبيوتر — محتاج Windows أو Mac.</li>
+          <li>نزّل Sideloadly أو AltStore على الكمبيوتر، وصّل الآيفون بالكابل، واسحب ملف الـ IPA وسجّل بحساب Apple ID.</li>
+          <li>على الآيفون: الإعدادات ← عام ← VPN وإدارة الأجهزة ← ائتمن على حساب المطوّر.</li>
+          <li>افتح PojavLauncher وسجّل الدخول وثبّت نسخة اللعبة. التوقيع المجاني بيخلص كل 7 أيام — كرر التثبيت.</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="#download-ios" onclick="notifyAction('جاري تجهيز تحميل IPA للآيفون...'); return false;">تحميل لانشر الآيفون IPA</a>
+          <a class="btn btn-secondary" href="#ios-guide" onclick="notifyAction('استخدم Sideloadly أو AltStore من الكمبيوتر ثم وثّق الشهادة من الإعدادات.'); return false;">إزاي أثبّت على الآيفون؟</a>
+          <a class="btn btn-secondary" href="https://github.com/PojavLauncherTeam/PojavLauncher_iOS" target="_blank" rel="noopener">نسخة GitHub الرسمية</a>
+        </div>
+      </article>
+
+      <!-- Lite App -->
+      <article class="card">
+        <div class="card-top">
+          <div class="card-top-left">
+            <h2>تطبيق Zyro الخفيف — المتجر والإصدارات</h2>
+            <span class="badge">اختياري · 0.5 ميجا</span>
+          </div>
+        </div>
+        <p class="desc">
+          تطبيق Zyro الصغير (APK) للمتجر والإصدارات وحالة السيرفر — شغّال أوفلاين ومش مشغّل للعبة. لو عايز تلعب ماينكرافت Java استخدم لانشر PojavLauncher اللي فوق.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#download-lite" onclick="notifyAction('جاري تجهيز تحميل تطبيق Zyro الخفيف...'); return false;">تحميل تطبيق Zyro (APK)</a>
+          <a class="btn btn-secondary" href="#lite-guide" onclick="notifyAction('فعّل التثبيت من المصادر غير المعروفة ثم افتح ملف APK.'); return false;">طريقة التثبيت</a>
+        </div>
+      </article>
+
+      <!-- Notice -->
+      <div class="notice-box">
+        <strong>ملاحظة مهمة عن لانشرات الموبايل</strong>
+        لانشرات الأندرويد والآيفون فوق هي PojavLauncher مفتوح المصدر (GPLv3)، منشورة زي ما هي من غير تعديل ومش تابعة لـ Mojang. Void وZyro مالهمش علاقة رسمية بـ Mojang ولا Microsoft. تفاصيل وروابط المصدر في THIRD-PARTY-NOTICES.txt.
+      </div>
+    </section>
+
+    <!-- Share & Status -->
+    <div class="share-box">
+      <strong>عايز تشارك الموقع؟</strong>
+      ابعت اللينك اللي فوق في المتصفح لأصحابك — يفتحوه من الموبايل أو الكمبيوتر.
+      <div class="actions" style="margin-top: 10px;">
+        <button class="btn btn-secondary" id="shareBtn" type="button">شارك اللينك</button>
+      </div>
+      <div class="toast" id="toastMsg"></div>
+    </div>
+  </main>
+
+  <nav class="bottom-nav" aria-label="التنقل السفلي">
+    <button type="button" data-tab="home" onclick="switchTab('home')">الرئيسية</button>
+    <button type="button" data-tab="store" onclick="switchTab('store')">المتجر</button>
+    <button type="button" data-tab="versions" onclick="switchTab('versions')">الإصدارات</button>
+    <button type="button" data-tab="download" class="active" onclick="switchTab('download')">تحميل</button>
+  </nav>
+
+  <script>
+    let points = 100;
+    let claimedToday = false;
+
+    const pointsValue = document.getElementById("pointsValue");
+    const rewardBtn = document.getElementById("rewardBtn");
+    const shareBtn = document.getElementById("shareBtn");
+    const toastMsg = document.getElementById("toastMsg");
+
+    function notifyAction(msg) {
+      toastMsg.textContent = msg;
+    }
+
+    function switchTab(tabId) {
+      document.querySelectorAll(".section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === tabId);
+      });
+      document.querySelectorAll(".bottom-nav button").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.tab === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function buyItem(name, cost) {
+      if (points < cost) {
+        notifyAction("نقاطك غير كافية لشراء " + name + ".");
+        return;
+      }
+      points -= cost;
+      pointsValue.textContent = points;
+      notifyAction("تم شراء «" + name + "» بنجاح!");
+    }
+
+    rewardBtn.addEventListener("click", () => {
+      if (!claimedToday) {
+        points += 25;
+        pointsValue.textContent = points;
+        claimedToday = true;
+      }
+      notifyAction("استلمت مكافأة النهاردة — تعال بكرة.");
+    });
+
+    shareBtn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        notifyAction("تم نسخ رابط الصفحة للمشاركة.");
+      } catch {
+        notifyAction("انسخ رابط الصفحة من شريط العنوان لمشاركته.");
+      }
+    });
+  </script>
+</body>
+  </html>
